@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Edna Quest</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; width: 360px; font: 13px/1.35 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: #17171b; color: #f4f4f6; }
+  main { padding: 14px; }
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: #17171b; }
+  ::-webkit-scrollbar-thumb { background: rgba(255,255,255,.14); border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,.3); }
+  ::-webkit-scrollbar-button { display: none; }
+  .scene svg { display: block; width: 100%; height: auto; border-radius: 12px; }
+  .next { margin: 6px 0 12px; }
+  .head { display: flex; gap: 12px; align-items: center; }
+  .lv { width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; font-size: 20px; font-weight: 800;
+    background: linear-gradient(135deg, #ff6900, #e0218a); flex: none; }
+  .head .who { flex: 1; }
+  .head b { font-size: 16px; }
+  .muted { opacity: .6; font-size: 12px; }
+  .bar { height: 8px; border-radius: 4px; background: rgba(255,255,255,.12); overflow: hidden; margin-top: 6px; }
+  .bar i { display: block; height: 100%; background: linear-gradient(90deg, #ff6900, #ff3d8b); }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 12px; }
+  .grid div { background: rgba(255,255,255,.06); border-radius: 8px; padding: 8px; text-align: center; }
+  .grid b { display: block; font-size: 17px; font-variant-numeric: tabular-nums; }
+  .grid span { opacity: .6; font-size: 11px; }
+  h3 { font-size: 13px; margin: 16px 0 8px; opacity: .85; }
+  .ach { display: grid; grid-template-columns: repeat(8, 1fr); gap: 4px; }
+  .ach span { font-size: 18px; aspect-ratio: 1; display: grid; place-items: center; border-radius: 8px; background: rgba(255,255,255,.06); cursor: help; }
+  .ach span.off { filter: grayscale(1); opacity: .25; }
+  label { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin: 6px 0; }
+  input, select { background: #26262d; color: inherit; border: 1px solid rgba(255,255,255,.15); border-radius: 6px; padding: 4px 6px; font: inherit; }
+  input { width: 64px; text-align: right; }
+  button { width: 100%; padding: 9px; border: 0; border-radius: 8px; font: inherit; font-weight: 600; cursor: pointer; margin-top: 8px; }
+  .primary { background: linear-gradient(90deg, #ff6900, #ff3d8b); color: #fff; }
+  .ghost { background: rgba(255,255,255,.08); color: inherit; }
+  .danger { background: transparent; color: #f87171; font-weight: 500; }
+  .live { margin-top: 8px; padding: 8px; border-radius: 8px; background: rgba(255,255,255,.04); font-size: 12px; opacity: .8; }
+</style>
+</head>
+<body>
+<main>
+  <div class="scene" id="scene"></div>
+  <div class="muted next" id="next"></div>
+  <div class="head">
+    <div class="lv" id="lv">1</div>
+    <div class="who">
+      <b id="title">Стажёр</b>
+      <div class="muted" id="xp"></div>
+      <div class="bar"><i id="bar"></i></div>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div><b id="chats">0</b><span>чатов всего</span></div>
+    <div><b id="msgs">0</b><span>сообщений</span></div>
+    <div><b id="streak">0</b><span>серия дней</span></div>
+    <div><b id="combo">0</b><span>лучшее комбо</span></div>
+    <div><b id="today">0</b><span>XP сегодня</span></div>
+    <div><b id="best">0</b><span>рекорд чатов/день</span></div>
+  </div>
+
+  <h3 id="achTitle">Ачивки</h3>
+  <div class="ach" id="ach"></div>
+
+  <h3>Сайт</h3>
+  <button class="primary" id="site">Включить на этом сайте</button>
+  <div class="live" id="live"></div>
+
+  <h3>Цели и правила</h3>
+  <label>Чатов за день <input type="number" min="1" data-k="chatsTarget"></label>
+  <label>Сообщений за день <input type="number" min="1" data-k="msgsTarget"></label>
+  <label>Комбо подряд <input type="number" min="2" data-k="comboTarget"></label>
+  <label>Чатов за час (KPI) <input type="number" min="1" data-k="hourTarget"></label>
+  <label>Чатов в норме по скорости ответа <input type="number" min="1" data-k="fastTarget"></label>
+  <label>Часов на смене <input type="number" min="1" step="0.5" data-k="shiftHours"></label>
+  <label>Скорость ответа «71.7 / 68.5»
+    <select data-k="timeMode">
+      <option value="on">учитывать</option>
+      <option value="off">не учитывать</option>
+    </select>
+  </label>
+  <label>KPI первого ответа, сек <input type="number" min="0" step="1" data-k="frtNorm" data-zero></label>
+  <label>KPI последующих ответов, сек <input type="number" min="0" step="1" data-k="nrtNorm" data-zero></label>
+  <div class="muted">Меньше — лучше. 0 — без KPI: «в норме», если не медленнее, чем в начале смены.</div>
+  <label>CSI «3.4»
+    <select data-k="ratingMode">
+      <option value="up">учитывать</option>
+      <option value="off">не учитывать</option>
+    </select>
+  </label>
+  <label>Цель CSI (KPI) <input type="number" min="0.01" max="5" step="0.01" data-k="csiTarget"></label>
+
+  <button class="danger" id="reset">Сбросить весь прогресс</button>
+</main>
+<script src="core.js"></script>
+<script src="scene.js"></script>
+<script src="popup.js"></script>
+</body>
+</html>

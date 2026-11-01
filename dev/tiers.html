@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Dodo tiers</title>
+<style>
+  body { margin: 0; padding: 16px; background: #17171b; color: #eee; font: 13px system-ui, sans-serif; }
+  .g { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; }
+  svg { display: block; width: 100%; border-radius: 10px; }
+  .h { display: flex; gap: 8px; align-items: center; margin-bottom: 6px; }
+  .h span svg { width: 30px; height: 30px; border-radius: 50%; background: #fff1e3; }
+</style>
+</head>
+<body>
+<div class="g" id="g"></div>
+<script src="../core.js"></script>
+<script src="../scene.js"></script>
+<script>
+  const TITLES = ['Стажёр', 'Новичок', 'Оператор', 'Опытный', 'Профи', 'Мастер чата', 'Гуру поддержки', 'Легенда Додо'];
+  document.getElementById('g').innerHTML = EQ.TIERS.map((t, i) => `
+    <div><div class="h"><span>${EQ.dodoHead(i)}</span><b>${EQ.tierLevel(i)}+ · ${TITLES[i]}</b> — ${t.upgrade}</div>
+    ${EQ.dodoScene(i)}</div>`).join('');
+</script>
+</body>
+</html>

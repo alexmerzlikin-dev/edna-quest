@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Edna mock</title>
+<style>
+  body { margin: 0; font: 14px system-ui, sans-serif; background: #fff; color: #222; }
+  header { height: 48px; background: #111; color: #fff; display: flex; align-items: center; padding: 0 20px; font-size: 20px; }
+  .side { position: fixed; left: 0; bottom: 0; width: 320px; border-top: 1px solid #ddd; padding: 12px; }
+  .side .row { display: flex; gap: 8px; margin-top: 10px; }
+  .side button { border: 1px solid #ddd; background: #fff; border-radius: 6px; padding: 6px 10px; }
+  .chat { margin-left: 330px; padding: 20px; }
+  .composer { position: fixed; left: 330px; right: 20px; bottom: 20px; display: flex; gap: 8px; }
+  textarea { flex: 1; height: 60px; }
+  #log div { padding: 4px 0; }
+</style>
+</head>
+<body>
+<header>edna chat center (mock)</header>
+<div class="chat">
+  <p>Мок-страница для разработки Edna Quest. Кнопки ниже имитируют счётчики edna.</p>
+  <button id="close">Закрыть чат (+1 к счётчику)</button>
+  <button id="rate">Оценка −0.1</button>
+  <button id="faster">Первый ответ −1 сек</button>
+  <div id="log"></div>
+</div>
+<div class="side">
+  <div><button>Статистика</button> <span>На смене: <span id="shift">01:58</span></span></div>
+  <div class="row">
+    <button><span>☹</span> <span id="rating">3.4</span></button>
+    <button><span>⏱</span> <span id="time">71.7 / 68.5</span></button>
+    <button><span>✓</span> <span id="closed">15 / 32</span></button>
+  </div>
+</div>
+<div class="composer">
+  <textarea id="ta" placeholder="Сообщение"></textarea>
+  <button id="send">▶</button>
+</div>
+<script>
+  let closed = 15, total = 32, rating = 3.4, shift = 118;
+  const $ = id => document.getElementById(id);
+  $('close').onclick = () => { closed++; total++; $('closed').textContent = `${closed} / ${total}`; };
+  let frt = 71.7, nrt = 68.5;
+  $('faster').onclick = () => { frt = Math.round((frt - 1) * 10) / 10; $('time').textContent = `${frt} / ${nrt}`; };
+  $('rate').onclick = () => { rating = Math.round((rating - 0.1) * 10) / 10; $('rating').textContent = rating; };
+  setInterval(() => { shift++; $('shift').textContent = `${String(Math.floor(shift / 60)).padStart(2, '0')}:${String(shift % 60).padStart(2, '0')}`; }, 60000);
+  function send() {
+    const t = $('ta').value.trim(); if (!t) return;
+    const d = document.createElement('div'); d.textContent = t; $('log').appendChild(d); $('ta').value = '';
+  }
+  $('send').onclick = send;
+  $('ta').addEventListener('keydown', e => { if (e.key === 'Enter' && e.shiftKey) { // как в edna: отправка по Shift+Enter
+ e.preventDefault(); setTimeout(send, 50); } });
+</script>
+<script src="../core.js"></script>
+<script src="../scene.js"></script>
+<script src="../content.js"></script>
+</body>
+</html>

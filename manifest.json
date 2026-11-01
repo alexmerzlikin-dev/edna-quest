@@ -1,0 +1,10 @@
+{
+  "manifest_version": 3,
+  "name": "Edna Quest",
+  "version": "0.1.0",
+  "description": "Геймификация смены в edna chat center: XP, уровни, комбо, квесты и ачивки.",
+  "permissions": ["storage", "scripting", "activeTab"],
+  "optional_host_permissions": ["*://*/*"],
+  "background": { "service_worker": "background.js" },
+  "action": { "default_popup": "popup.html", "default_title": "Edna Quest" }
+}

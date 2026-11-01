@@ -1,0 +1,26 @@
+<svg viewBox="84 44 58 56" xmlns="http://www.w3.org/2000/svg"><style>
+    .dq-bob { animation: dq-bob 3s ease-in-out infinite; }
+    @keyframes dq-bob { 50% { transform: translateY(-1.5px); } }
+    .dq-eye { transform-box: fill-box; transform-origin: center; animation: dq-blink 4.5s infinite; }
+    @keyframes dq-blink { 0%, 94%, 100% { transform: scaleY(1); } 96% { transform: scaleY(.1); } }
+    .dq-glow { animation: dq-glow 2.4s ease-in-out infinite; }
+    .dq-twinkle { animation: dq-glow 1.7s ease-in-out infinite; }
+    @keyframes dq-glow { 50% { opacity: .45; } }
+    .cheer .dq-bob { animation: dq-jump .6s ease-out 2; }
+    @keyframes dq-jump { 40% { transform: translateY(-9px); } }
+  </style><g class="dq-bob">
+      <g fill="#f4f1ea"><circle cx="58" cy="100" r="6"/><circle cx="55" cy="108" r="5"/><circle cx="60" cy="93" r="4"/></g>
+      <ellipse cx="85" cy="108" rx="27" ry="22" fill="#ff7a1a"/>
+      <ellipse cx="93" cy="114" rx="15" ry="13" fill="#ffd3a8"/>
+      <ellipse cx="78" cy="106" rx="13" ry="9" fill="#e05f00" transform="rotate(-15 78 106)"/>
+      <ellipse cx="99" cy="90" rx="10" ry="13" fill="#ff7a1a"/>
+      <circle cx="104" cy="76" r="15" fill="#ff7a1a"/>
+      <path d="M114 69 C124 66 136 70 139 81 C140 87 137 91 133 91 C134 87 132 85 128 85 L113 85 Z" fill="#fde7c0"/>
+      <path d="M139 81 C140 87 137 91 133 91 C134 87 133 85 131 84 Z" fill="#d9954a"/>
+      <path d="M116 78 L128 79" stroke="#d9954a" stroke-width="1" opacity=".6"/>
+      
+      <ellipse class="dq-eye" cx="109" cy="72" rx="4.2" ry="4.2" fill="#fff"/>
+      <circle class="dq-eye" cx="110.5" cy="72" r="2.1" fill="#222"/>
+      <ellipse cx="80" cy="129" rx="6" ry="2.5" fill="#a83a00"/>
+      <ellipse cx="95" cy="129" rx="6" ry="2.5" fill="#a83a00"/>
+    </g></svg>
